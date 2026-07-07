@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OQY Book Reviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --ink:#0A0F1E;          /* OQY navy for text + borders */
+  --blue:#2D6EFF;         /* OQY electric blue accent */
+  --dim:#5b6272;
+  --soft:#f4f6fb;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;min-height:100vh}
+a{color:var(--blue)}
+
+header{max-width:1080px;margin:0 auto;padding:56px 24px 20px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:500}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0 14px;letter-spacing:-.02em}
+.intro{color:var(--dim);max-width:560px;font-size:16px}
+.stats{display:flex;gap:0;margin-top:28px;border:2px solid var(--ink);width:fit-content;box-shadow:4px 4px 0 var(--blue)}
+.stats span{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:10px 18px;border-right:2px solid var(--ink)}
+.stats span:last-child{border-right:none}
+.stats b{color:var(--blue);font-weight:500}
+
+main{max-width:1080px;margin:0 auto;padding:8px 24px 96px}
+.section-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:52px 0 20px;display:flex;align-items:center;gap:14px;font-weight:500}
+.section-label::after{content:"";flex:1;height:2px;background:var(--ink)}
+
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:28px 22px}
+.book{cursor:pointer;background:#fff;border:2px solid var(--ink);text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease;box-shadow:4px 4px 0 var(--ink)}
+.book:hover,.book:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue)}
+.book:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.cover{aspect-ratio:2/3;width:100%;overflow:hidden;background:var(--soft);position:relative;border-bottom:2px solid var(--ink)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover.gen{display:flex;flex-direction:column;justify-content:space-between;padding:14px}
+.cover.gen .gen-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;line-height:1.15}
+.cover.gen .gen-author{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.book-meta{padding:12px 12px 14px}
+.book-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14.5px;line-height:1.2}
+.book-author{font-size:12.5px;color:var(--dim);margin-top:3px}
+.book-rating{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--blue);margin-top:8px;font-weight:500}
+.reading-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--blue);padding:4px 8px;position:absolute;top:0;left:0;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);font-weight:500}
+.unread-badge{background:var(--ink)}
+
+.overlay{position:fixed;inset:0;background:rgba(10,15,30,.5);display:none;align-items:center;justify-content:center;padding:24px;z-index:50}
+.overlay.open{display:flex}
+.card{background:#fff;border:2px solid var(--ink);max-width:760px;width:100%;max-height:88vh;overflow-y:auto;padding:36px;position:relative;box-shadow:8px 8px 0 var(--blue)}
+.card-close{position:absolute;top:14px;right:14px;background:#fff;border:2px solid var(--ink);color:var(--ink);width:36px;height:36px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+.card-close:hover{background:var(--blue);color:#fff}
+.card-top{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.card-cover{width:150px;flex-shrink:0;aspect-ratio:2/3;overflow:hidden;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--soft)}
+.card-cover img{width:100%;height:100%;object-fit:cover}
+.card-info{flex:1;min-width:240px}
+.card-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.card-author{color:var(--dim);margin-top:6px;font-size:15px}
+.card-meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);margin-top:18px;display:grid;gap:8px}
+.card-meta b{color:var(--ink);font-weight:500}
+.stars{color:var(--blue);font-size:18px;letter-spacing:2px}
+.stars .dim{color:#d7dce8}
+.rating-line{display:flex;align-items:center;gap:12px;margin-top:16px}
+.rating-num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#fff;background:var(--blue);border:2px solid var(--ink);padding:3px 10px;font-weight:500;box-shadow:2px 2px 0 var(--ink)}
+.card-review{margin-top:28px;border-top:2px solid var(--ink);padding-top:24px}
+.card-review .section-label{margin:0 0 14px}
+.card-review p{margin-bottom:14px;font-size:15.5px}
+.card-review p:last-child{margin-bottom:0}
+
+footer{max-width:1080px;margin:0 auto;padding:0 24px 56px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim)}
+
+@media (max-width:520px){
+  .shelf{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:22px 14px}
+  .card{padding:26px 20px}.card-title{font-size:22px}
+  .stats{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){.book{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">OQY Book Reviews</div>
+  <h1>What I'm reading, and what I honestly think.</h1>
+  <p class="intro">A personal reading log by Yahya. Click any book on the shelf to see my rating and my full thoughts on it.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <div id="reading-section" style="display:none">
+    <div class="section-label">Currently reading</div>
+    <div class="shelf" id="reading-shelf"></div>
+  </div>
+  <div class="section-label">The Shelf</div>
+  <div class="shelf" id="finished-shelf"></div>
+  <div id="stack-section" style="display:none">
+    <div class="section-label">The Stack</div>
+    <div class="shelf" id="stack-shelf"></div>
+  </div>
+</main>
+
+<footer>© <span id="year"></span> Yahya · OQY Book Reviews</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="card" id="card"></div>
+</div>
+
+<script>
+const BOOKS = [
+  // ── Currently reading ──
+  {title:"The Lean Startup",author:"Eric Ries",cover:"covers/the-lean-startup.jpg",rating:0,status:"reading",dateRead:"",review:""},
+  {title:"The 33 Strategies of War",author:"Robert Greene",cover:"covers/the-33-strategies-of-war.jpg",rating:0,status:"reading",dateRead:"",review:""},
+  {title:"How to Master the Art of Selling",author:"Tom Hopkins",cover:"covers/how-to-master-the-art-of-selling.jpg",rating:0,status:"reading",dateRead:"",review:""},
+
+  // ── The Stack ──
+  {title:"The Art of Seduction",author:"Robert Greene",cover:"covers/the-art-of-seduction.jpg",rating:0,status:"unread",dateRead:"",review:""},
+  {title:"The Laws of Human Nature",author:"Robert Greene",cover:"covers/the-laws-of-human-nature.jpg",rating:0,status:"unread",dateRead:"",review:""},
+  {title:"The 48 Laws of Power",author:"Robert Greene",cover:"covers/the-48-laws-of-power.jpg",rating:0,status:"unread",dateRead:"",review:""},
+  {title:"Can't Hurt Me",author:"David Goggins",cover:"covers/cant-hurt-me.jpg",rating:0,status:"unread",dateRead:"",review:""},
+  {title:"How to Win Friends and Influence People",author:"Dale Carnegie",cover:"covers/how-to-win-friends-and-influence-people.jpg",rating:0,status:"unread",dateRead:"",review:""},
+  {title:"Think and Grow Rich",author:"Napoleon Hill",cover:"covers/think-and-grow-rich.jpg",rating:0,status:"unread",dateRead:"",review:""},
+  {title:"The 80/20 Principle",author:"Richard Koch",cover:"covers/the-80-20-principle.jpg",rating:0,status:"unread",dateRead:"",review:""},
+  {title:"The Psychology of Selling",author:"Brian Tracy",cover:"covers/the-psychology-of-selling.jpg",rating:0,status:"unread",dateRead:"",review:""},
+
+  // ── The Shelf ──
+  {title:"The Psychology of Money",author:"Morgan Housel",cover:"covers/the-psychology-of-money.jpg",rating:0,status:"finished",dateRead:"",review:""},
+  {title:"The $100 Startup",author:"Chris Guillebeau",cover:"covers/the-100-startup.jpg",rating:0,status:"finished",dateRead:"",review:""},
+  {title:"$100M Offers",author:"Alex Hormozi",cover:"covers/100m-offers.jpg",rating:0,status:"finished",dateRead:"",review:""},
+  {title:"$100M Leads",author:"Alex Hormozi",cover:"covers/100m-leads.jpg",rating:0,status:"finished",dateRead:"",review:""}
+];
+const genPalette=[["#eef3ff","#2D6EFF"],["#fff3ec","#c05621"],["#eef7f0","#2e6b45"],["#f7effa","#7a3f9d"],["#fff8e8","#8a6d1a"],["#f2f2f2","#0A0F1E"]];
+function coverHTML(b,big=false){
+  if(b.cover)return `<img src="${b.cover}" alt="Cover of ${esc(b.title)}" loading="lazy">`;
+  const p=genPalette[hash(b.title)%genPalette.length];
+  return `<div class="cover gen" style="background:${p[0]};height:100%;border-bottom:none">
+    <div class="gen-title" style="color:${p[1]};${big?'font-size:20px':''}">${esc(b.title)}</div>
+    <div class="gen-author" style="color:${p[1]}">${esc(b.author)}</div></div>`;
+}
+function starsHTML(r){let o="";for(let i=1;i<=5;i++){if(r>=i)o+="★";else if(r>=i-0.5)o+="⯨";else o+='<span class="dim">★</span>'}return o}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function esc(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function tile(b,i){
+  const badge=b.status==="reading"?'<span class="reading-badge">Reading</span>':
+              b.status==="unread"?'<span class="reading-badge unread-badge">Unread</span>':'';
+  return `<button class="book" data-idx="${i}"><div class="cover">${coverHTML(b)}${badge}</div>
+  <div class="book-meta"><div class="book-title">${esc(b.title)}</div><div class="book-author">${esc(b.author)}</div>
+  ${b.status==="finished"?`<div class="book-rating">${b.rating>0?b.rating.toFixed(1)+" / 5":"Not rated"}</div>`:''}</div></button>`;
+}
+function render(){
+  const reading=[],unread=[],finished=[];
+  BOOKS.forEach((b,i)=>{
+    if(b.status==="reading")reading.push(i);
+    else if(b.status==="unread")unread.push(i);
+    else finished.push(i);
+  });
+  if(reading.length){document.getElementById("reading-section").style.display="block";
+    document.getElementById("reading-shelf").innerHTML=reading.map(i=>tile(BOOKS[i],i)).join("")}
+  if(unread.length){document.getElementById("stack-section").style.display="block";
+    document.getElementById("stack-shelf").innerHTML=unread.map(i=>tile(BOOKS[i],i)).join("")}
+  document.getElementById("finished-shelf").innerHTML=finished.map(i=>tile(BOOKS[i],i)).join("");
+  const rated=finished.filter(i=>BOOKS[i].rating>0);
+  const avg=rated.length?(rated.reduce((s,i)=>s+BOOKS[i].rating,0)/rated.length).toFixed(1):"—";
+  document.getElementById("stats").innerHTML=`<span><b>${finished.length}</b> finished</span><span><b>${reading.length}</b> reading</span><span><b>${unread.length}</b> in the stack</span><span><b>${avg}</b> avg</span>`;
+}
+const overlay=document.getElementById("overlay"),card=document.getElementById("card");let lastFocus=null;
+function openBook(i){
+  const b=BOOKS[i];
+  const statusLabel=b.status==="reading"?"Currently reading":b.status==="unread"?"In the stack — not started":"Finished";
+  card.innerHTML=`<button class="card-close" aria-label="Close">✕</button>
+  <div class="card-top"><div class="card-cover">${coverHTML(b,true)}</div>
+  <div class="card-info"><div class="card-title">${esc(b.title)}</div><div class="card-author">by ${esc(b.author)}</div>
+  ${b.status==="finished"&&b.rating>0?`<div class="rating-line"><span class="stars">${starsHTML(b.rating)}</span><span class="rating-num">${b.rating.toFixed(1)} / 5</span></div>`:''}
+  <div class="card-meta"><span>Status — <b>${statusLabel}</b></span>${b.dateRead?`<span>Read — <b>${esc(b.dateRead)}</b></span>`:''}</div></div></div>
+  ${b.review?`<div class="card-review"><div class="section-label">My thoughts</div>${b.review.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>`:''}`;
+  overlay.classList.add("open");document.body.style.overflow="hidden";
+  card.querySelector(".card-close").focus();card.querySelector(".card-close").onclick=close;
+}
+function close(){overlay.classList.remove("open");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+overlay.addEventListener("click",e=>{if(e.target===overlay)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))close()});
+document.addEventListener("click",e=>{const btn=e.target.closest(".book");if(btn){lastFocus=btn;openBook(+btn.dataset.idx)}});
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
