@@ -65,10 +65,54 @@ Cover images here were sourced from the [Open Library Covers API](https://openli
 
 ## Editing from your phone — `admin.html`
 
-`admin.html` is a self-contained editor for `books.json` that commits straight
-to this repo via the GitHub API. It's intentionally **not linked from the site
-nav** — bookmark the URL. See [`admin.html`](admin.html) and, once set up, the
-setup section below for how to create the access token it needs.
+[`admin.html`](admin.html) is a self-contained editor for `books.json`. It lists
+every book with editable fields (status, rating, date read, cover path, review)
+plus an "add a book" form, and a **Save changes** button that commits the
+updated `books.json` straight to this repo through the GitHub API. Once the
+commit lands on `main`, Vercel redeploys and the change is live in about a
+minute.
+
+It's intentionally **not linked from the site's nav** — just bookmark the URL
+(e.g. `https://<your-vercel-domain>/admin.html`).
+
+### Why it's safe to be public
+
+`admin.html` is only an editor *shell*. It can't change anything on its own —
+**every save requires your GitHub token**, and that token is:
+
+- stored **only in your browser's `localStorage`** (via the token panel on the
+  page), and
+- **never committed to the repo** — it's not in `admin.html` or any file here.
+
+So a random visitor who opens `admin.html` sees the form but has no token, and
+any save attempt just fails with a friendly "add your token" message. Nothing in
+this repo grants write access; only *your* token, in *your* browser, does. Keep
+the token itself private (don't paste it into shared machines) and you're good.
+
+### Set up the access token (one-time)
+
+`admin.html` needs a **fine-grained personal access token** limited to this repo
+with permission to read and write files. Create one:
+
+1. Go to **GitHub → Settings → Developer settings → Fine-grained tokens**, or
+   directly: <https://github.com/settings/tokens?type=beta> → **Generate new
+   token**.
+2. **Token name:** anything, e.g. `oqy-book-reviews admin`.
+3. **Expiration:** pick a limited window (e.g. 90 days) and regenerate when it
+   lapses.
+4. **Resource owner:** your own account (`yahya-lgtm`).
+5. **Repository access:** choose **Only select repositories** → select
+   **`oqy-book-reviews`** (this repo *only* — don't grant all repos).
+6. **Permissions:** expand **Repository permissions** → set **Contents** to
+   **Read and write**. (Leave everything else as "No access" — that's all it
+   needs. "Metadata: Read-only" is added automatically.)
+7. **Generate token** and copy the `github_pat_…` value.
+8. Open `admin.html`, paste it into the **GitHub access** panel, and hit **Save
+   token**. It's saved to that browser only — repeat on each device/browser you
+   want to edit from.
+
+If a save ever fails with an auth error, the token has likely expired or lacks
+**Contents: Read and write** — regenerate it and save the new one.
 
 ## Deploying
 

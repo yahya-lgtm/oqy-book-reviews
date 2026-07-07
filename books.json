@@ -1,0 +1,137 @@
+[
+  {
+    "title": "The Lean Startup",
+    "author": "Eric Ries",
+    "cover": "covers/the-lean-startup.jpg",
+    "rating": 0,
+    "status": "reading",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "The 33 Strategies of War",
+    "author": "Robert Greene",
+    "cover": "covers/the-33-strategies-of-war.jpg",
+    "rating": 0,
+    "status": "reading",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "How to Master the Art of Selling",
+    "author": "Tom Hopkins",
+    "cover": "covers/how-to-master-the-art-of-selling.jpg",
+    "rating": 0,
+    "status": "reading",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "The Art of Seduction",
+    "author": "Robert Greene",
+    "cover": "covers/the-art-of-seduction.jpg",
+    "rating": 0,
+    "status": "unread",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "The Laws of Human Nature",
+    "author": "Robert Greene",
+    "cover": "covers/the-laws-of-human-nature.jpg",
+    "rating": 0,
+    "status": "unread",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "The 48 Laws of Power",
+    "author": "Robert Greene",
+    "cover": "covers/the-48-laws-of-power.jpg",
+    "rating": 0,
+    "status": "unread",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "Can't Hurt Me",
+    "author": "David Goggins",
+    "cover": "covers/cant-hurt-me.jpg",
+    "rating": 0,
+    "status": "unread",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "How to Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "cover": "covers/how-to-win-friends-and-influence-people.jpg",
+    "rating": 0,
+    "status": "unread",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "cover": "covers/think-and-grow-rich.jpg",
+    "rating": 0,
+    "status": "unread",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "The 80/20 Principle",
+    "author": "Richard Koch",
+    "cover": "covers/the-80-20-principle.jpg",
+    "rating": 0,
+    "status": "unread",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "The Psychology of Selling",
+    "author": "Brian Tracy",
+    "cover": "covers/the-psychology-of-selling.jpg",
+    "rating": 0,
+    "status": "unread",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "cover": "covers/the-psychology-of-money.jpg",
+    "rating": 0,
+    "status": "finished",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "The $100 Startup",
+    "author": "Chris Guillebeau",
+    "cover": "covers/the-100-startup.jpg",
+    "rating": 0,
+    "status": "finished",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "$100M Offers",
+    "author": "Alex Hormozi",
+    "cover": "covers/100m-offers.jpg",
+    "rating": 0,
+    "status": "finished",
+    "dateRead": "",
+    "review": ""
+  },
+  {
+    "title": "$100M Leads",
+    "author": "Alex Hormozi",
+    "cover": "covers/100m-leads.jpg",
+    "rating": 0,
+    "status": "finished",
+    "dateRead": "",
+    "review": ""
+  }
+]

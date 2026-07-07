@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>OQY Book Reviews · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --ink:#0A0F1E;
+  --blue:#2D6EFF;
+  --dim:#5b6272;
+  --soft:#f4f6fb;
+  --ok:#2e6b45;
+  --err:#c0392b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--soft);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+
+.wrap{max-width:780px;margin:0 auto;padding:40px 18px 140px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:500}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,6vw,42px);line-height:1.05;margin:10px 0 12px;letter-spacing:-.02em}
+.intro{color:var(--dim);font-size:15px;max-width:560px}
+
+.panel{background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:20px;margin-top:24px}
+.panel.accent{box-shadow:4px 4px 0 var(--blue)}
+.panel h2{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.panel h2::after{content:"";flex:1;height:2px;background:var(--ink)}
+.hint{font-size:13px;color:var(--dim);margin:8px 0 14px}
+.hint code{font-family:'IBM Plex Mono',monospace;background:var(--soft);border:1px solid #dfe4f0;padding:1px 5px;font-size:12px}
+
+label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;margin:0 0 5px}
+input,select,textarea{width:100%;font-family:'Inter',sans-serif;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:10px 11px;outline:none}
+input:focus,select:focus,textarea:focus{box-shadow:3px 3px 0 var(--blue)}
+textarea{resize:vertical;min-height:90px;line-height:1.5}
+select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 18px,calc(100% - 12px) 18px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:36px}
+
+.btn{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.04em;background:#fff;color:var(--ink);border:2px solid var(--ink);padding:11px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .1s ease,box-shadow .1s ease;-webkit-tap-highlight-color:transparent}
+.btn:hover,.btn:focus-visible{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--blue)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{box-shadow:2px 2px 0 var(--ink)}
+.btn.danger{color:var(--err);border-color:var(--err);box-shadow:2px 2px 0 var(--err)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 #9aa2b4}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+.tokline{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.tokline .grow{flex:1;min-width:200px}
+.tok-status{font-family:'IBM Plex Mono',monospace;font-size:12px;margin-top:10px}
+.tok-status.set{color:var(--ok)}
+.tok-status.unset{color:var(--err)}
+
+.deploy-note{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);margin-top:14px;border-left:3px solid var(--blue);padding-left:10px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+
+.book-card{background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:18px;margin-top:18px}
+.book-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.book-idx{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim)}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:3px 8px;border:2px solid var(--ink);font-weight:500}
+.tag.reading{background:var(--blue)}
+.tag.unread{background:var(--ink)}
+.tag.finished{background:var(--ok)}
+
+.count-line{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);margin:26px 0 2px;display:flex;align-items:center;gap:12px}
+.count-line::before{content:"";flex:0 0 22px;height:2px;background:var(--ink)}
+
+#saveBar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);box-shadow:0 -4px 0 rgba(45,110,255,.15);padding:12px 16px;display:flex;align-items:center;gap:14px;z-index:20}
+#saveBar .inner{max-width:780px;margin:0 auto;width:100%;display:flex;align-items:center;gap:14px}
+#saveMsg{font-family:'IBM Plex Mono',monospace;font-size:12.5px;flex:1;min-width:0}
+#saveMsg.ok{color:var(--ok)}
+#saveMsg.err{color:var(--err)}
+#saveMsg.busy{color:var(--blue)}
+#saveMsg.dirty{color:var(--ink)}
+#saveBar .btn.primary{white-space:nowrap}
+
+@media (max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  .wrap{padding:28px 14px 150px}
+  .panel,.book-card{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">OQY Book Reviews · Admin</div>
+  <h1>Edit the shelf</h1>
+  <p class="intro">Change ratings, statuses, dates and reviews, or add a book — then hit <b>Save changes</b>. Saving commits <code>books.json</code> straight to GitHub; the live site redeploys automatically.</p>
+
+  <!-- ── GitHub token ── -->
+  <section class="panel accent">
+    <h2>GitHub access</h2>
+    <p class="hint">Paste a GitHub <b>fine-grained personal access token</b> scoped to <b>this repo only</b> with <b>Contents: Read and write</b>. It's kept in this browser's <code>localStorage</code> and is <b>never</b> committed to the repo. See the README for step-by-step token setup.</p>
+    <div class="tokline">
+      <div class="grow">
+        <label for="pat">Fine-grained token</label>
+        <input id="pat" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      </div>
+      <button class="btn primary" id="saveTok">Save token</button>
+      <button class="btn ghost" id="clearTok">Clear</button>
+    </div>
+    <div class="tok-status" id="tokStatus"></div>
+    <p class="deploy-note">Heads up: after you save, changes go live in about a minute (Vercel redeploys the site).</p>
+  </section>
+
+  <!-- ── Add new book ── -->
+  <section class="panel">
+    <h2>Add a book</h2>
+    <div class="grid2">
+      <div class="field"><label for="nTitle">Title</label><input id="nTitle" type="text" placeholder="Atomic Habits"></div>
+      <div class="field"><label for="nAuthor">Author</label><input id="nAuthor" type="text" placeholder="James Clear"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="nStatus">Status</label>
+        <select id="nStatus">
+          <option value="reading">Currently reading</option>
+          <option value="unread" selected>The Stack (unread)</option>
+          <option value="finished">The Shelf (finished)</option>
+        </select>
+      </div>
+      <div class="field" style="display:flex;align-items:flex-end">
+        <button class="btn" id="addBook" style="width:100%">+ Add to list</button>
+      </div>
+    </div>
+    <p class="hint" style="margin:0">New books start with no cover (the site auto-generates a text cover) and no rating. You can add a cover later by dropping a JPG into <code>covers/</code> and setting the cover path here.</p>
+  </section>
+
+  <!-- ── Book list ── -->
+  <div id="list"></div>
+</div>
+
+<!-- ── Sticky save bar ── -->
+<div id="saveBar">
+  <div class="inner">
+    <span id="saveMsg" class="dirty">Loading books…</span>
+    <button class="btn primary" id="saveBtn" disabled>Save changes</button>
+  </div>
+</div>
+
+<script>
+/* ── Repo config (edit here if the repo ever moves) ── */
+const OWNER  = "yahya-lgtm";
+const REPO   = "oqy-book-reviews";
+const FILE   = "books.json";
+const BRANCH = "main";
+const LS_KEY = "oqy_book_admin_pat";
+const API    = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
+
+const STATUSES = ["reading","unread","finished"];
+const STATUS_LABEL = {reading:"Currently reading", unread:"In the stack", finished:"On the shelf"};
+
+let books = [];
+let dirty = false;
+
+/* ── helpers ── */
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function getToken(){return (localStorage.getItem(LS_KEY)||"").trim()}
+function normBook(b){
+  b=b||{};
+  return {
+    title:  typeof b.title==="string"?b.title:"",
+    author: typeof b.author==="string"?b.author:"",
+    cover:  typeof b.cover==="string"?b.cover:"",
+    rating: Number.isFinite(+b.rating)?+b.rating:0,
+    status: STATUSES.includes(b.status)?b.status:"unread",
+    dateRead: typeof b.dateRead==="string"?b.dateRead:"",
+    review:  typeof b.review==="string"?b.review:""
+  };
+}
+
+/* ── token UI ── */
+function refreshTokStatus(){
+  const el=$("tokStatus"), t=getToken();
+  if(t){
+    const tail=t.length>6?t.slice(-4):"";
+    el.className="tok-status set";
+    el.textContent=`✓ Token saved in this browser (…${tail}). Ready to save changes.`;
+  }else{
+    el.className="tok-status unset";
+    el.textContent="✗ No token saved yet — add one above before you can save.";
+  }
+}
+$("saveTok").onclick=()=>{
+  const v=$("pat").value.trim();
+  if(!v){setMsg("err","Paste a token first.");return;}
+  localStorage.setItem(LS_KEY,v);
+  $("pat").value="";
+  refreshTokStatus();
+  setMsg("dirty", dirty?"Token saved. You have unsaved changes.":"Token saved.");
+};
+$("clearTok").onclick=()=>{
+  localStorage.removeItem(LS_KEY);
+  refreshTokStatus();
+  setMsg("dirty","Token cleared from this browser.");
+};
+
+/* ── save bar message ── */
+function setMsg(kind,text){
+  const el=$("saveMsg");
+  el.className=kind;
+  el.textContent=text;
+}
+function markDirty(){
+  dirty=true;
+  setMsg("dirty","Unsaved changes.");
+}
+
+/* ── render book rows ── */
+function render(){
+  const list=$("list");
+  if(!books.length){list.innerHTML='<p class="hint" style="margin-top:22px">No books yet. Add one above.</p>';return;}
+  let html="";
+  books.forEach((b,i)=>{
+    // section divider when status group changes vs a simple per-row tag; keep it simple: tag per row
+    html+=`
+    <div class="book-card" data-idx="${i}">
+      <div class="book-head">
+        <span class="tag ${b.status}">${STATUS_LABEL[b.status]}</span>
+        <span class="book-idx">#${i+1}</span>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Title</label><input type="text" data-f="title" value="${esc(b.title)}"></div>
+        <div class="field"><label>Author</label><input type="text" data-f="author" value="${esc(b.author)}"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Status</label>
+          <select data-f="status">
+            <option value="reading"${b.status==="reading"?" selected":""}>Currently reading</option>
+            <option value="unread"${b.status==="unread"?" selected":""}>The Stack (unread)</option>
+            <option value="finished"${b.status==="finished"?" selected":""}>The Shelf (finished)</option>
+          </select>
+        </div>
+        <div class="field"><label>Rating (0–5, finished only · 0 = "Not rated")</label>
+          <input type="number" data-f="rating" min="0" max="5" step="0.5" value="${b.rating}">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Date read</label><input type="text" data-f="dateRead" placeholder="March 2026" value="${esc(b.dateRead)}"></div>
+        <div class="field"><label>Cover path (blank = auto cover)</label><input type="text" data-f="cover" placeholder="covers/slug.jpg" value="${esc(b.cover)}"></div>
+      </div>
+      <div class="field"><label>Review (separate paragraphs with a blank line)</label><textarea data-f="review">${esc(b.review)}</textarea></div>
+      <div class="row-btns"><button class="btn danger" data-del="${i}">Delete book</button></div>
+    </div>`;
+  });
+  list.innerHTML=html;
+}
+
+/* delegated input handling */
+$("list").addEventListener("input", e=>{
+  const card=e.target.closest(".book-card"); if(!card) return;
+  const i=+card.dataset.idx, f=e.target.dataset.f; if(f==null) return;
+  let v=e.target.value;
+  if(f==="rating"){
+    v=v===""?0:Math.max(0,Math.min(5,parseFloat(v)));
+    if(!Number.isFinite(v))v=0;
+  }
+  books[i][f]=v;
+  markDirty();
+});
+$("list").addEventListener("change", e=>{
+  if(e.target.dataset.f==="status"){
+    const card=e.target.closest(".book-card"); const i=+card.dataset.idx;
+    card.querySelector(".tag").className="tag "+books[i].status;
+    card.querySelector(".tag").textContent=STATUS_LABEL[books[i].status];
+  }
+});
+$("list").addEventListener("click", e=>{
+  const del=e.target.dataset.del;
+  if(del!=null){
+    const i=+del;
+    if(confirm(`Delete "${books[i].title||"this book"}" from the list?`)){
+      books.splice(i,1); render(); markDirty();
+    }
+  }
+});
+
+/* add book */
+$("addBook").onclick=()=>{
+  const t=$("nTitle").value.trim(), a=$("nAuthor").value.trim(), s=$("nStatus").value;
+  if(!t){setMsg("err","Give the new book a title.");$("nTitle").focus();return;}
+  books.push(normBook({title:t,author:a,status:s}));
+  $("nTitle").value="";$("nAuthor").value="";
+  render(); markDirty();
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+};
+
+/* ── save to GitHub ── */
+function toB64Utf8(str){
+  const bytes=new TextEncoder().encode(str);
+  let bin=""; const CH=0x8000;
+  for(let i=0;i<bytes.length;i+=CH){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));}
+  return btoa(bin);
+}
+function ghHeaders(token){
+  return {
+    "Authorization":"Bearer "+token,
+    "Accept":"application/vnd.github+json",
+    "X-GitHub-Api-Version":"2022-11-28"
+  };
+}
+async function save(){
+  const token=getToken();
+  if(!token){
+    setMsg("err","No token saved. Add your fine-grained GitHub token in the GitHub access panel above, then try again.");
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+  const btn=$("saveBtn"); btn.disabled=true;
+  setMsg("busy","Saving to GitHub…");
+  try{
+    const payload=JSON.stringify(books.map(normBook),null,2)+"\n";
+    // 1) current sha (if the file exists)
+    let sha;
+    const getRes=await fetch(API+"?ref="+encodeURIComponent(BRANCH),{headers:ghHeaders(token),cache:"no-store"});
+    if(getRes.status===200){ sha=(await getRes.json()).sha; }
+    else if(getRes.status===404){ sha=undefined; /* will create the file */ }
+    else if(getRes.status===401||getRes.status===403){ throw {auth:true}; }
+    else { throw new Error("Couldn't read books.json (HTTP "+getRes.status+")."); }
+    // 2) PUT the new content
+    const body={message:"update books via admin", content:toB64Utf8(payload), branch:BRANCH};
+    if(sha) body.sha=sha;
+    const putRes=await fetch(API,{method:"PUT",headers:ghHeaders(token),body:JSON.stringify(body)});
+    if(putRes.status===200||putRes.status===201){
+      const j=await putRes.json();
+      dirty=false;
+      const short=j.commit&&j.commit.sha?j.commit.sha.slice(0,7):"";
+      setMsg("ok",`✓ Saved${short?" ("+short+")":""}. Live in ~1 minute once Vercel redeploys.`);
+    }else if(putRes.status===401||putRes.status===403){ throw {auth:true}; }
+    else if(putRes.status===409){ throw new Error("books.json changed since this page loaded. Reload the page and redo your edits (avoids overwriting)."); }
+    else if(putRes.status===422){ throw new Error("GitHub rejected the update (422). The token may lack Contents: Write on this repo."); }
+    else { let m=""; try{m=(await putRes.json()).message}catch(_){}
+      throw new Error("Save failed (HTTP "+putRes.status+")"+(m?": "+m:".")); }
+  }catch(err){
+    if(err&&err.auth){
+      setMsg("err","GitHub rejected the token. Make sure it's a fine-grained token for this repo with Contents: Read and write, and that it hasn't expired.");
+    }else{
+      setMsg("err", (err&&err.message)?err.message:"Save failed — check your connection and try again.");
+    }
+  }finally{
+    $("saveBtn").disabled=false;
+  }
+}
+$("saveBtn").onclick=save;
+
+/* ── boot ── */
+async function boot(){
+  refreshTokStatus();
+  try{
+    const res=await fetch(FILE+"?t="+Date.now(),{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const data=await res.json();
+    books=(Array.isArray(data)?data:[]).map(normBook);
+    render();
+    $("saveBtn").disabled=false;
+    setMsg("dirty",`Loaded ${books.length} books. No unsaved changes.`);
+  }catch(err){
+    $("list").innerHTML='<p class="hint" style="margin-top:22px;color:var(--err)">Could not load books.json ('+esc(err.message)+'). If you\'re opening this file directly, serve it over HTTP or open it on the deployed site.</p>';
+    setMsg("err","Couldn't load books.json.");
+  }
+}
+boot();
+</script>
+</body>
+</html>
